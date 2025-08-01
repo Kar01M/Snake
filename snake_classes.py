@@ -18,9 +18,13 @@ class Snake:
         self.head.draw(screen)
         for i in self.body:
             i.draw(screen)
-    def move(self, speed):
+    def move(self, speed, scale, nx, ny):
         self.head.x += speed*self.direction['x']
         self.head.y += speed*self.direction['y']
+        # stop snake from going out of the borrders
+        if self.head.x - scale/2 >= scale and self.head.x + scale/2 <= scale*(nx+1) and self.head.y - scale/2 >= scale and self.head.y + scale/2 <= scale*(ny+1):
+            return True
+        else: return False
     def change_direction(self, event):
         if event == None: return
         if event.key == pygame.K_w:
@@ -39,6 +43,9 @@ class Snake:
             if self.direction['x'] != -1 and self.direction['y'] != 0:
                 self.direction['x'] = 1
                 self.direction['y'] = 0
+    def grow():
+        #self.body.append(Circle())
+        press
 
 def draw_background(screen, scale, nx, ny):
     screen.fill((0x8F, 0xD1, 0x4F))
@@ -56,6 +63,16 @@ def draw_background(screen, scale, nx, ny):
             posx += scale
         posx = scale
         posy += scale
+
+def is_apple_on_snake(snake, apple_pos):
+    if apple_pos==None: return True
+    elif snake.head.x == apple_pos['x'] and snake.head.y == apple_pos['y']:
+        return True
+    else:
+        for i in snake.body:
+            if i.x == apple_pos['x'] and i.y == apple_pos['y']:
+                return True
+        return False
             
 
 if __name__ == '__main__':
